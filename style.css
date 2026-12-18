@@ -89,15 +89,15 @@ h1 {
   font-size: clamp(4rem, 8.3vw, 119px);
   line-height: 1.08;
   margin: .145em 0 .19em -.052em;
-  font-weight: 565;
-  letter-spacing: -.078em;
+  font-weight: 550;
+  letter-spacing: -.051em;
 }
 .summary {
   max-width: min(22em, 95%);
   color: var(--text);
   font-size: clamp(1.13rem, 1.62vw, 1.5rem);
   line-height: 1.48;
-  letter-spacing: -.032em;
+  letter-spacing: -.018em;
   text-wrap: balance;
 }
 .actions { margin-top: clamp(30px, 2.9vw, 44px); gap: 30px; }
@@ -123,10 +123,34 @@ figure::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 92% 1% -8%;
-  background: radial-gradient(ellipse closest-side, #4a251433, transparent);
+  inset: 92% 3% -6%;
+  background: radial-gradient(ellipse closest-side, #4a251425, transparent);
   filter: blur(9px);
 }
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+  border-radius: 12%;
+}
+canvas:active { cursor: grabbing; }
+figcaption:not([hidden]) {
+  position: absolute;
+  top: calc(100% + 13px);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font: .75rem var(--mono);
+  transition: opacity .2s;
+}
+figcaption .icon { width: 19px; height: 19px; stroke-width: 1.5; }
+canvas:active + figcaption { opacity: 0; }
 
 #work, #about, footer { border-top: 1px solid var(--line); }
 #work, #about { scroll-margin-top: 16px; }
@@ -134,7 +158,7 @@ figure::before {
 h2 {
   font-size: clamp(2rem, 2.85vw, 2.7rem);
   line-height: 1.15;
-  letter-spacing: -.058em;
+  letter-spacing: -.04em;
   font-weight: 555;
 }
 sup {
@@ -158,7 +182,7 @@ h3 {
   font-size: clamp(1.28rem, 1.7vw, 1.55rem);
   font-weight: 560;
   margin: 20px 0 8px;
-  letter-spacing: -.045em;
+  letter-spacing: -.03em;
 }
 .project p, #about p + p { color: var(--text); line-height: 1.6; letter-spacing: -.02em; }
 .project span {
@@ -175,7 +199,7 @@ h3 {
   padding-block: clamp(54px, 6vw, 92px);
 }
 #about div { max-width: 680px; }
-#about p:first-child { font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.32; letter-spacing: -.04em; }
+#about p:first-child { font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.32; letter-spacing: -.024em; }
 #about p + p { font-size: 1.125rem; margin-block: 20px; }
 #about a { width: fit-content; }
 footer { padding-block: 24px; color: var(--text); font-size: .9rem; }
@@ -202,7 +226,7 @@ footer .icon { transform: rotate(180deg); }
   .brand { width: 44px; }
   nav { gap: 22px; }
   nav a, .actions a, .section-title a { font-size: .875rem; }
-  .hero { grid-template-columns: 1fr; gap: 32px; padding-block: 42px 57px; }
+  .hero { grid-template-columns: 1fr; gap: 32px; padding-block: 42px 67px; }
   h1 { font-size: clamp(3.25rem, 16.6vw, 5.75rem); margin-block: .22em .24em; }
   .summary { max-width: 25em; text-wrap: pretty; }
   .role { font-size: .7rem; }
