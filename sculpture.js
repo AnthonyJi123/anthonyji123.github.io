@@ -94,6 +94,7 @@ function interact(draw) {
   let vx = 0, vy = 0, animation = 0, pointer;
   function paint() {
     draw(rotation(pitch, yaw, .39));
+    canvas.dispatchEvent(new CustomEvent('turn', { detail: yaw }));
   }
   function stop() {
     cancelAnimationFrame(animation);

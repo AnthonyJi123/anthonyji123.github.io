@@ -12,12 +12,25 @@
   --muted: #6c6c66;
   --line: #dcdcd6;
   --accent: #ff500d;
+  --highlight: #bf3900;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   font: 16px/1.5 Inter, Arial, sans-serif;
   color: var(--ink);
   background: var(--paper);
   scroll-behavior: smooth;
 }
+
+:root.dark {
+  color-scheme: dark;
+  --paper: #171715;
+  --ink: #faf9f6;
+  --text: #c4c4be;
+  --muted: #adada7;
+  --line: #393935;
+  --highlight: #ff854f;
+}
+.dark figure::before { background: radial-gradient(ellipse closest-side, #0009, transparent); }
+.dark .cover img { filter: brightness(.86); }
 
 * { box-sizing: border-box; }
 body, h1, h2, h3, p, figure { margin: 0; }
@@ -53,7 +66,7 @@ header { height: clamp(84px, 7vw, 102px); }
 .brand { width: 51px; height: 44px; }
 .brand svg { width: 100%; }
 nav { gap: clamp(28px, 3.2vw, 48px); }
-nav a, .actions a, .section-title a, #about a, footer a {
+nav a, button, .actions a, .section-title a, #about a, footer a {
   gap: 8px;
   min-height: 44px;
   font-size: .94rem;
@@ -61,6 +74,40 @@ nav a, .actions a, .section-title a, #about a, footer a {
   letter-spacing: -.025em;
   transition: color .2s;
 }
+.controls:not([hidden]), button:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.controls { gap: 21px; }
+.controls::before {
+  content: "";
+  height: 18px;
+  border-left: 1px solid var(--line);
+  margin-right: 14px;
+}
+button {
+  font-family: inherit;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+#sound { min-width: 104px; }
+#sound svg { width: 22px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+#sound[aria-pressed="true"] svg { stroke: var(--accent); }
+#theme { width: 44px; margin-right: -12px; }
+.dark .moon, :root:not(.dark) .sun { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  #sound[aria-pressed="true"] path {
+    transform-origin: center;
+    animation: pulse .65s ease-in-out infinite alternate;
+  }
+  #sound path:nth-child(even) { animation-delay: -.4s; }
+  #sound path:nth-child(3) { animation-delay: -.2s; }
+}
+@keyframes pulse { to { transform: scaleY(.3); } }
 
 /* The poster and the live sculpture share a square viewport. */
 .hero {
@@ -90,7 +137,7 @@ h1 {
   line-height: 1.08;
   margin: .145em 0 .19em -.052em;
   font-weight: 550;
-  letter-spacing: -.051em;
+  letter-spacing: -.044em;
 }
 .summary {
   max-width: min(22em, 95%);
@@ -163,7 +210,7 @@ h2 {
 }
 sup {
   font: 500 .84rem/1 var(--mono);
-  color: #ca3900;
+  color: var(--highlight);
   letter-spacing: normal;
   margin-left: 10px;
   vertical-align: top;
@@ -206,7 +253,7 @@ footer { padding-block: 24px; color: var(--text); font-size: .9rem; }
 footer .icon { transform: rotate(180deg); }
 
 @media (hover: hover) {
-  nav a:hover, .profile:hover, .section-title a:hover, #about a:hover, footer a:hover { color: #c23a00; }
+  nav a:hover, button:hover, .profile:hover, .section-title a:hover, #about a:hover, footer a:hover { color: var(--highlight); }
   .project:hover img { transform: scale(1.06); }
   .project:hover .icon, a:hover .small:not(footer .icon) { transform: translate(2px, -2px); }
   .primary:hover { transform: translateY(-2px); }
@@ -225,6 +272,10 @@ footer .icon { transform: rotate(180deg); }
   header { height: 76px; }
   .brand { width: 44px; }
   nav { gap: 22px; }
+  .controls { gap: 4px; }
+  .controls::before { margin-right: 5px; }
+  #sound { min-width: 42px; }
+  #sound span { display: none; }
   nav a, .actions a, .section-title a { font-size: .875rem; }
   .hero { grid-template-columns: 1fr; gap: 32px; padding-block: 42px 67px; }
   h1 { font-size: clamp(3.25rem, 16.6vw, 5.75rem); margin-block: .22em .24em; }
